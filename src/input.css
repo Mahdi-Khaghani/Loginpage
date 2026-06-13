@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+@theme {
+  --animate-fade-in: fadein 1s ease-in-out forwards;
+  --animate-color: changeColor 1s linear infinite alternate;
+
+  @keyframes fadein {
+    0% {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes changeColor {
+    0% {
+      background-position: 0% 50%;
+    }
+    100% {
+      background-position: 100% 50%;
+    }
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: var(--animate-fade-in);
+  }
+
+  .animate-color {
+    animation: var(--animate-color);
+  }
+}
